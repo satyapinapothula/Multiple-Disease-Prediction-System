@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+        }
+
+        .container{
+            width:90%;
+            max-width:500px;
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            box-shadow:0px 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+            color:#1e3a8a;
+        }
+
+        .input-box{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:10px;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        .input-box:focus{
+            border-color:#2563eb;
+            outline:none;
+            box-shadow:0px 0px 8px rgba(37,99,235,0.5);
+        }
+
+        .btn{
+            width:100%;
+            padding:14px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:18px;
+            cursor:pointer;
+            margin-top:15px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#1d4ed8;
+            transform:scale(1.02);
+        }
+
+        .result{
+            margin-top:20px;
+            text-align:center;
+            font-size:22px;
+            font-weight:bold;
+            color:#0f172a;
+        }
+
+        .footer{
+            text-align:center;
+            margin-top:20px;
+            color:gray;
+            font-size:14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🩺 Diabetes Prediction System</h1>
+
+        <form action="/predict" method="post">
+
+            <input class="input-box" type="text" name="Pregnancies" placeholder="Pregnancies" required>
+
+            <input class="input-box" type="text" name="Glucose" placeholder="Glucose Level" required>
+
+            <input class="input-box" type="text" name="BloodPressure" placeholder="Blood Pressure" required>
+
+            <input class="input-box" type="text" name="SkinThickness" placeholder="Skin Thickness" required>
+
+            <input class="input-box" type="text" name="Insulin" placeholder="Insulin Level" required>
+
+            <input class="input-box" type="text" name="BMI" placeholder="BMI Value" required>
+
+            <input class="input-box" type="text" name="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required>
+
+            <input class="input-box" type="text" name="Age" placeholder="Age" required>
+
+            <button class="btn" type="submit">
+                Predict
+            </button>
+
+        </form>
+
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+
+        <div class="footer">
+            AI Powered Healthcare Prediction System
+        </div>
+
+    </div>
+
+</body>
+
+</html>
